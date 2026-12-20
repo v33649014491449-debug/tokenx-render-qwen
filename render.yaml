@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: tokenx-render-qwen
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUPPLIER_PRIVATE_KEY
+        sync: false
+      - key: OPENCOMPUTE_ADDRESS
+        sync: false
+      - key: GUARANTOR_ADDRESS
+        sync: false
+      - key: PLATFORM_ADDRESS
+        sync: false
+      - key: ME_RPC_URL
+        value: http://118.175.0.249:8545
+      - key: ME_CHAIN_ID
+        value: "400"
+      - key: MAX_CALLS_PER_MINUTE
+        value: "3"
+
